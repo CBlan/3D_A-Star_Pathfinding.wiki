@@ -68,5 +68,8 @@ This is the size of the blur (uses box blur algorithm). Higher values will blur 
 This will add weight to any unwalkable nodes when using "Weight Blur". Essentially making the units prefer to path in more open areas and hug walls less. The higher this value the less preferable being close to unwalkable areas is.
 
 
+***
 
 
+
+Next add the "Unit" script to the object you want to move. (I also like to add a collider and rigidbody to stop it being able to pass through objects but it depends on your needs.) Now the "Unit" attributes can be set up as follows:
