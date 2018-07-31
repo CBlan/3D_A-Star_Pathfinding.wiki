@@ -98,3 +98,12 @@ This is how far away from corner nodes that the unit will start turning. Higher 
 **Turn Speed:**
 
 This is how quickly the unit is capable of turning. Lower numbers result in less accurate pathing.
+
+**Visualise Path:**
+
+This allows visualisation of the units path (black line and boxes at corners). This can be buggy when drawing paths to moving targets but will not affect the units pathing.
+
+**Note:**
+
+The unit script also has an inbuilt stuck timer that isn't exposed. When the unit hasn't moved for a period of time it will destroy itself. This is to stop any unit that might have become stuck from requesting multiple unreachable paths and causing performance issues.
+To disable this, find and remove or comment out `StartCoroutine(CheckIfStuck())` in the start function of the unit script. 
