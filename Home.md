@@ -30,10 +30,10 @@ After you have set the "Grid World Size" the class needs to know what areas the 
 The grey boxes represent walkable areas and red represents unwalkable. Once we have checked it is correct, turn off "Visualise Collision" as it can be expensive to render.
 
 **Node Radius:**
-This controls the radius between each node in the grid. Lower values will result in higher resolution pathfinding (as there will be more nodes in the area) but comes at a performance cost. If the node radius is significantly smaller than your unit size and you are not using the "Weight Blur" option. Too high node radius will result in inaccurate pathfinding. A default of 0.5 is usually sufficient.
+This controls the radius between each node in the grid. Lower values will result in higher resolution pathfinding (as there will be more nodes in the area) but comes at a performance cost. If the node radius is significantly smaller than your unit size and you are not using the "Weight Blur" option it can result in the units pathing too tightly around corners. Too high node radius will result in inaccurate pathfinding. A default of 0.5 is usually sufficient.
 
 **Walkable Mask:**
-This is the layer mask for area of higher cost to move through (units will prefer not to move through these areas). To construct these areas create objects with collision on their own layer that cover the areas you want to be less preferable then assign this layer to the "Walkable Mask". I also like to turn off all interactions with this layer on the project physics matrix so these areas don't interact with anything. Using these areas can cost performance.
+This is the layer mask for area of higher cost to move through (units will try not to move through these areas). To construct these areas create objects with collision on their own layer that cover the areas you want to be less preferable then assign this layer to the "Walkable Mask". I also like to turn off all interactions with this layer on the project physics matrix so these areas don't interact with anything. Using these areas can cost performance.
 
 **Without any "Walkable Mask" areas:**
 
