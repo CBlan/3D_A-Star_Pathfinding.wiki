@@ -1,24 +1,35 @@
 Welcome to the 3D_A-Star_Pathfinding wiki!
 
-__About:__
+## About:
 
 This pathfinding solution was created to be used with objects that can move in 3D rather than just on 2D planes.
 Here I will go over how it works, some of the features, limitations, and how to set it up in your project.
 
 This pathfinding solution uses the A* heuristic search algorithm to find paths through a grid of nodes. 
 
-__Usage:__
+## **Usage:**
 
-It first requires an area for the pathfinding to work in. This is determined by the "Grid World Size" attribute in the "NodeGrid" class, to visualise this area you can tun on the "Visualise Volume" attribute, this will show you a white box around the area the pathfinding will work in:
+First set up an empty game object in the scene and add "NodeGrid", "Pathfinding" and "PathRequestManager" scripts to it. Then the "NodeGrid" attributes can be set up as follows:
+
+**Grid World Size:**
+
+The algorithim first requires an area for the pathfinding to work in. This is determined by the "Grid World Size" attribute in the "NodeGrid" class. To visualise this area you can tun on the "Visualise Volume" attribute, this will show you a white box around the area the pathfinding will work in:
 
 ![](https://github.com/CBlan/3D_A-Star_Pathfinding/blob/master/ExampleImages/Scene.PNG)
 
-After you have set the "Grid World Size" the class needs to know what areas the units cannot path through, this is defined by the "Unwalkabe Mask" set this to the appropriate layers (in the example scene I have created an "Environment" layer to hold my structures). Once this is done we can use the "Visualise Collision" attribute to check it's on the correct areas on play it will look like this:
+**Unwalkabe Mask:**
+
+After you have set the "Grid World Size" the class needs to know what areas the units cannot path through, this is defined by the "Unwalkabe Mask". Set this to the appropriate layers (in the example scene I have created an "Environment" layer to hold my structures). Once this is done we can use the "Visualise Collision" attribute to check it's on the correct areas. On play it will look like this:
+
+![](https://github.com/CBlan/3D_A-Star_Pathfinding/blob/master/ExampleImages/SceneCollision.PNG)
+
+The grey boxes represent walkable areas and red represents unwalkable. Once we have checked it is correct, turn off "Visualise Collision" as it can be expensive to render.
+
+**Node Radius:**
+This controls the radius between each node in the grid. Lower values will result in higher resolution pathfinding (as there will be more nodes in the area) but comes at a performance cost. If the node radius is significantly smaller than your unit size and you are not using the "Weight Blur" option. Too high node radius will result in inaccurate pathfinding. A default of 0.5 is usually sufficient.
+
+**Walkable Mask:**
+This is the layer mask for area of higher cost to move through (units will prefer not to move through these areas). To construct these areas create objects with collision on their own layer that cover the areas you want to be less preferable then assign this layer to the "Walkable Mask". I also like to turn off all interactions with this layer on the project physics matrix so these areas don't interact with anything.
+Here is the example scene without any "Walkable Mask" areas:
 
 
-__Usage:__
-1. Create an empty object with NodeGrid, Pathfinding and PathRequestManager scripts.
-  - Node grid script controls the area to pathfind in.
-  - Pathfinding uses the A* algorithim to produce the paths.
-  - Path Request Manager handles the requests for paths from the units and distributing the paths from pathfinding.
-2. Set the unwalkable 
