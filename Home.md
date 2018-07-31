@@ -30,6 +30,25 @@ This controls the radius between each node in the grid. Lower values will result
 
 **Walkable Mask:**
 This is the layer mask for area of higher cost to move through (units will prefer not to move through these areas). To construct these areas create objects with collision on their own layer that cover the areas you want to be less preferable then assign this layer to the "Walkable Mask". I also like to turn off all interactions with this layer on the project physics matrix so these areas don't interact with anything.
-Here is the example scene without any "Walkable Mask" areas:
 
+**Without any "Walkable Mask" areas:**
+
+![](https://github.com/CBlan/3D_A-Star_Pathfinding/blob/master/ExampleImages/NoBlurOrMask.gif)
+
+**With "Walkable Mask" area:**
+
+![](https://github.com/CBlan/3D_A-Star_Pathfinding/blob/master/ExampleImages/NoBlurWithMask.gif)
+
+As we can see in the second example they will find a less optimal path to avoid moving through the blue area if possible.
+
+**Walkable Mask Movement Penalty:**
+
+This controls the weight of the nodes in the "Walkable Mask". Higher values make walking through the area less preferable.
+
+**Weight Blur:**
+
+This option blurs node weights onto adjacent nodes. Essentially making paths close to high weight objects less preferable.
+
+**Weight Blur Size**
+This is the size of the blur (uses box blur algorithim). Higher values will blur the weights more, usually a value of 2 or 3 is sufficient.
 
