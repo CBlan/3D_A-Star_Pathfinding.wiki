@@ -7,9 +7,11 @@ Here I will go over how it works, some of the features, limitations, and how to 
 
 This pathfinding solution uses the A* heuristic search algorithm to find paths through a grid of nodes. 
 
-## **Usage:**
+# **Usage:**
 
 First set up an empty game object in the scene and add "NodeGrid", "Pathfinding" and "PathRequestManager" scripts to it. Then the "NodeGrid" attributes can be set up as follows:
+
+***
 
 ## Node Grid
 
@@ -31,7 +33,7 @@ The grey boxes represent walkable areas and red represents unwalkable. Once we h
 This controls the radius between each node in the grid. Lower values will result in higher resolution pathfinding (as there will be more nodes in the area) but comes at a performance cost. If the node radius is significantly smaller than your unit size and you are not using the "Weight Blur" option. Too high node radius will result in inaccurate pathfinding. A default of 0.5 is usually sufficient.
 
 **Walkable Mask:**
-This is the layer mask for area of higher cost to move through (units will prefer not to move through these areas). To construct these areas create objects with collision on their own layer that cover the areas you want to be less preferable then assign this layer to the "Walkable Mask". I also like to turn off all interactions with this layer on the project physics matrix so these areas don't interact with anything.
+This is the layer mask for area of higher cost to move through (units will prefer not to move through these areas). To construct these areas create objects with collision on their own layer that cover the areas you want to be less preferable then assign this layer to the "Walkable Mask". I also like to turn off all interactions with this layer on the project physics matrix so these areas don't interact with anything. Using these areas can cost performance.
 
 **Without any "Walkable Mask" areas:**
 
@@ -49,7 +51,7 @@ This controls the weight of the nodes in the "Walkable Mask". Higher values make
 
 **Weight Blur:**
 
-This option blurs node weights onto adjacent nodes. Essentially making paths close to high weight objects less preferable.
+This option blurs node weights onto adjacent nodes. Essentially making paths close to high weight objects less preferable. Using this option when calculating long or complex paths can be costly on performance.
 
 **Without "Weight Blur":**
 
@@ -67,9 +69,16 @@ This is the size of the blur (uses box blur algorithm). Higher values will blur 
 
 This will add weight to any unwalkable nodes when using "Weight Blur". Essentially making the units prefer to path in more open areas and hug walls less. The higher this value the less preferable being close to unwalkable areas is.
 
-
 ***
 
+Next add the "Unit" script to the object you want to move. (I also like to add a collier and rigidbody to stop it being able to pass through objects but it depends on your needs.) Now the "Unit" attributes can be set up as follows:
 
+## Unit
 
-Next add the "Unit" script to the object you want to move. (I also like to add a collider and rigidbody to stop it being able to pass through objects but it depends on your needs.) Now the "Unit" attributes can be set up as follows:
+**Path Update Move Threshold:**
+
+This controls how far the target has to move before the unit requests a new path to the object. Lower values will result in the path being updated more frequently but can cost performance.
+
+**Min Path Update Time:**
+
+This controls the minimum amount of time between requests for new paths from the unit. the unit picks a random value in seconds between the two numbers in the array. This is to stop too many requests for paths at once from multiple units. The smaller these values the more costly on performance.
