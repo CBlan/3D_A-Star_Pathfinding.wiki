@@ -49,6 +49,14 @@ This controls the weight of the nodes in the "Walkable Mask". Higher values make
 
 This option blurs node weights onto adjacent nodes. Essentially making paths close to high weight objects less preferable.
 
-**Weight Blur Size**
-This is the size of the blur (uses box blur algorithim). Higher values will blur the weights more, usually a value of 2 or 3 is sufficient.
+**Weight Blur Size:**
+
+This is the size of the blur (uses box blur algorithm). Higher values will blur the weights more, usually a value of 2 or 3 is sufficient.
+
+**Obstacle Proximity Penalty:**
+
+This will add weight to any unwalkable nodes when using "Weight Blur". Essentially making the units prefer to path in more open areas and hug walls less. The higher this value the less preferable being close to unwalkable areas is.
+
+
+
 
