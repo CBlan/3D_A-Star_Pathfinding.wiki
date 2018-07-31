@@ -49,13 +49,13 @@ This controls the weight of the nodes in the "Walkable Mask". Higher values make
 
 This option blurs node weights onto adjacent nodes. Essentially making paths close to high weight objects less preferable.
 
-** Without "Weight Blur":**
+**Without "Weight Blur":**
 
 ![](https://github.com/CBlan/3D_A-Star_Pathfinding/blob/master/ExampleImages/NoBlurWithMask.gif)
 
 **With "Weight Blur":**
 
-
+![](https://github.com/CBlan/3D_A-Star_Pathfinding/blob/master/ExampleImages/AStarGif.gif)
 
 **Weight Blur Size:**
 
