@@ -7,7 +7,7 @@ Here I will go over how it works, some of the features, limitations, and how to 
 
 This pathfinding solution uses the A* heuristic search algorithm to find paths through a grid of nodes. 
 
-For an in depth explanation of the A* algorithim and 2D implementation check out this [A* Pathfinding tutorial by Sebastian Lague](https://www.youtube.com/watch?v=-L-WgKMFuhE&list=PLFt_AvWsXl0cq5Umv3pMC9SPnKjfp9eGW&index=1)
+For an in depth explanation of the A* algorithm and 2D implementation check out this [A* Pathfinding tutorial by Sebastian Lague](https://www.youtube.com/watch?v=-L-WgKMFuhE&list=PLFt_AvWsXl0cq5Umv3pMC9SPnKjfp9eGW&index=1)
 
 # Usage:
 
@@ -19,23 +19,27 @@ First set up an empty game object in the scene and add "NodeGrid", "Pathfinding"
 
 **Grid World Size:**
 
-The algorithim first requires an area for the pathfinding to work in. This is determined by the "Grid World Size" attribute in the "NodeGrid" class. To visualise this area you can tun on the "Visualise Volume" attribute, this will show you a white box around the area the pathfinding will work in:
+The algorithm first requires an area for the pathfinding to work in. This is determined by the "Grid World Size" attribute in the "NodeGrid" class. To visualise this area you can tun on the "Visualise Volume" attribute. This will show you a white box around the area the pathfinding will work in:
 
 ![](https://github.com/CBlan/3D_A-Star_Pathfinding/blob/master/ExampleImages/Scene.PNG)
 
 **Unwalkabe Mask:**
 
-After you have set the "Grid World Size" the class needs to know what areas the units cannot path through, this is defined by the "Unwalkabe Mask". Set this to the appropriate layers (in the example scene I have created an "Environment" layer to hold my structures). Once this is done we can use the "Visualise Collision" attribute to check it's on the correct areas. On play it will look like this:
+After you have set the "Grid World Size" the class needs to know what areas the units cannot path through. This is defined by the "Unwalkabe Mask". Set this to the appropriate layers (in the example scene I have created an "Environment" layer to hold my structures). Once this is done we can use the "Visualise Collision" attribute to check it is on the correct areas. 
+
+On play it will look like this:
 
 ![](https://github.com/CBlan/3D_A-Star_Pathfinding/blob/master/ExampleImages/SceneCollision.PNG)
 
 The grey boxes represent walkable areas and red represents unwalkable. Once we have checked it is correct, turn off "Visualise Collision" as it can be expensive to render.
 
 **Node Radius:**
-This controls the radius between each node in the grid. Lower values will result in higher resolution pathfinding (as there will be more nodes in the area) but comes at a performance cost. If the node radius is significantly smaller than your unit size and you are not using the "Weight Blur" option it can result in the units pathing too tightly around corners. Too high node radius will result in inaccurate pathfinding. A default of 0.5 is usually sufficient.
+
+This controls the radius between each node in the grid. Lower values will result in higher resolution pathfinding (as there will be more nodes in the area) but comes at a performance cost. If the node radius is significantly smaller than your unit size and you are not using the "Weight Blur" option, it can result in the units pathing too tightly around corners. Too high a node radius will result in inaccurate pathfinding. A default of 0.5 is usually sufficient.
 
 **Walkable Mask:**
-This is the layer mask for area of higher cost to move through (units will try not to move through these areas). To construct these areas create objects with collision on their own layer that cover the areas you want to be less preferable then assign this layer to the "Walkable Mask". I also like to turn off all interactions with this layer on the project physics matrix so these areas don't interact with anything. Using these areas can cost performance.
+
+This is the layer mask for areas of higher cost to move through (units will try not to move through these areas). To construct these areas, create objects with collision on their own layer that cover the areas you want to be less preferable, then assign this layer to the "Walkable Mask". I also like to turn off all interactions with this layer on the project physics matrix, so these areas don't interact with anything. Using these areas can cost performance.
 
 **Without any "Walkable Mask" areas:**
 
@@ -63,7 +67,7 @@ This option blurs node weights onto adjacent nodes. Essentially making paths clo
 
 ![](https://github.com/CBlan/3D_A-Star_Pathfinding/blob/master/ExampleImages/AStarGif.gif)
 
-As we can see with weight blur on the units prefer to path through open space rather than hugging objects.
+As we can see with weight blur on, the units prefer to path through open space rather than hugging objects.
 
 **Weight Blur Size:**
 
@@ -71,7 +75,7 @@ This is the size of the blur (uses box blur algorithm). Higher values will blur 
 
 **Obstacle Proximity Penalty:**
 
-This will add weight to any unwalkable nodes when using "Weight Blur". Essentially making the units prefer to path in more open areas and hug walls less. The higher this value the less preferable being close to unwalkable areas is.
+This will add weight to any unwalkable nodes when using "Weight Blur". Essentially making the units prefer to path in more open areas and hug walls less. The higher this value, the less preferable being close to unwalkable areas is.
 
 ***
 
@@ -87,7 +91,7 @@ This controls how far the target has to move before the unit requests a new path
 
 **Min Path Update Time:**
 
-This controls the minimum amount of time between requests for new paths from the unit. the unit picks a random value in seconds between the two numbers in the array. This is to stop too many requests for paths at once from multiple units. The smaller these values the more costly on performance.
+This controls the minimum amount of time between requests for new paths from the unit. The unit picks a random value in seconds between the two numbers in the array. This is to stop too many requests for paths at once from multiple units. The smaller these values, the more costly on performance.
 
 **Target:**
 
@@ -95,7 +99,7 @@ This is the target the units will path to, this can be any transform, including 
 
 **Turn Distance:**
 
-This is how far away from corner nodes that the unit will start turning. Higher values result in smoother paths but less accurate pathing.
+This is the distance from corner nodes at which the unit will start turning. Higher values result in smoother paths but less accurate pathing.
 
 **Turn Speed:**
 
