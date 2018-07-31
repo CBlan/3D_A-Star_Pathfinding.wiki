@@ -73,6 +73,8 @@ This will add weight to any unwalkable nodes when using "Weight Blur". Essential
 
 Next add the "Unit" script to the object you want to move. (I also like to add a collier and rigidbody to stop it being able to pass through objects but it depends on your needs.) Now the "Unit" attributes can be set up as follows:
 
+***
+
 ## Unit
 
 **Path Update Move Threshold:**
