@@ -61,6 +61,8 @@ This option blurs node weights onto adjacent nodes. Essentially making paths clo
 
 ![](https://github.com/CBlan/3D_A-Star_Pathfinding/blob/master/ExampleImages/AStarGif.gif)
 
+As we can see with weight blur on the units prefer to path through open space rather than hugging objects.
+
 **Weight Blur Size:**
 
 This is the size of the blur (uses box blur algorithm). Higher values will blur the weights more, usually a value of 2 or 3 is sufficient.
@@ -84,3 +86,15 @@ This controls how far the target has to move before the unit requests a new path
 **Min Path Update Time:**
 
 This controls the minimum amount of time between requests for new paths from the unit. the unit picks a random value in seconds between the two numbers in the array. This is to stop too many requests for paths at once from multiple units. The smaller these values the more costly on performance.
+
+**Target:**
+
+This is the target the units will path to, this can be any transform, including a moving player.
+
+**Turn Distance:**
+
+This is how far away from corner nodes that the unit will start turning. Higher values result in smoother paths but less accurate pathing.
+
+**Turn Speed:**
+
+This is how quickly the unit is capable of turning. Lower numbers result in less accurate pathing.
