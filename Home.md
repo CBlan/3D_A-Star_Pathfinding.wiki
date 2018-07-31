@@ -1,15 +1,15 @@
-Welcome to the 3D_A-Star_Pathfinding wiki!
+Welcome to the 3D A* Pathfinding wiki!
 
 ## About:
 
-This pathfinding solution was created to be used with objects that can move in 3D rather than just on 2D planes.
+This pathfinding solution was created to be used with objects that can move in 3D rather than just on 2D planes in Unity.
 Here I will go over how it works, some of the features, limitations, and how to set it up in your project.
 
 This pathfinding solution uses the A* heuristic search algorithm to find paths through a grid of nodes. 
 
 For an in depth explanation of the A* algorithim and 2D implementation check out this [A* Pathfinding tutorial by Sebastian Lague](https://www.youtube.com/watch?v=-L-WgKMFuhE&list=PLFt_AvWsXl0cq5Umv3pMC9SPnKjfp9eGW&index=1)
 
-# **Usage:**
+# Usage:
 
 First set up an empty game object in the scene and add "NodeGrid", "Pathfinding" and "PathRequestManager" scripts to it. Then the "NodeGrid" attributes can be set up as follows:
 
