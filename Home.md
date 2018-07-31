@@ -6,7 +6,9 @@ Here I will go over how it works, some of the features, limitations, and how to 
 
 This pathfinding solution uses the A* heuristic search algorithm to find paths through a grid of nodes. 
 
-It first requires an area for the pathfinding to work in. This is determined by the "Grid World Size" attribute in the "NodeGrid" class, to visualise this area you can tun on "Visualise Volume", this will show you a white box around the area the pathfinding will work in:
+`It first requires an area for the pathfinding to work in. This is determined by the "Grid World Size" attribute in the "NodeGrid" class, to visualise this area you can tun on "Visualise Volume", this will show you a white box around the area the pathfinding will work in:`
+
+`![](https://github.com/CBlan/3D_A-Star_Pathfinding/blob/master/ExampleImages/Scene.PNG)`
 
 __Usage:__
 1. Create an empty object with NodeGrid, Pathfinding and PathRequestManager scripts.
