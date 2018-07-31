@@ -11,6 +11,8 @@ This pathfinding solution uses the A* heuristic search algorithm to find paths t
 
 First set up an empty game object in the scene and add "NodeGrid", "Pathfinding" and "PathRequestManager" scripts to it. Then the "NodeGrid" attributes can be set up as follows:
 
+## Node Grid
+
 **Grid World Size:**
 
 The algorithim first requires an area for the pathfinding to work in. This is determined by the "Grid World Size" attribute in the "NodeGrid" class. To visualise this area you can tun on the "Visualise Volume" attribute, this will show you a white box around the area the pathfinding will work in:
